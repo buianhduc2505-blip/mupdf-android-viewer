@@ -21,14 +21,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Cài đặt Android SDK và NDK
+      - name: Thiết lập môi trường Android SDK
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
 
       - name: Cài đặt NDK và SDK cần thiết
         run: |
+          set -e
           ls -la "$ANDROID_HOME/ndk" || true
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
           yes | sdkmanager --sdk_root="$ANDROID_HOME" "ndk;28.2.13676358" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Cấp quyền thực thi gradlew
